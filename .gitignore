@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------- #
+# Dependency Directories (WAJIB ADA)
+# ---------------------------------------------------------------- #
+# Abaikan folder node_modules untuk Backend
+/backend/node_modules
+
+# Abaikan folder node_modules untuk Frontend
+/frontend/node_modules
+
+# ---------------------------------------------------------------- #
+# Build Output Directories (Sesuaikan dengan setup frontend Anda)
+# ---------------------------------------------------------------- #
+# Abaikan folder hasil build/dist (misalnya dari React, Vue, Webpack)
+/frontend/dist 
+/frontend/build 
+
+# ---------------------------------------------------------------- #
+# Config files and Logs
+# ---------------------------------------------------------------- #
+# File environment variable yang berisi kredensial sensitif
+.env
+*.log
+npm-debug.log*
+
+# Mac/OS X
+.DS_Store

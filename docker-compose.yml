@@ -1,0 +1,48 @@
+services:
+  # 1. Database (MongoDB)
+  database:
+    image: mongo:4.4
+    container_name: mongodb-ecommerce
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Backend API (Node.js) - PERUBAHAN KRITIS DI VOLUMES
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mini-ecommerce-api
+    ports:
+      - "5000:5000"
+    volumes:
+      # HANYA mount source code dan config files agar bcryptjs di node_modules aman
+      - ./backend/src:/app/src          # Mount source code
+      - ./backend/.env:/app/.env        # Mount file .env
+      - ./backend/package.json:/app/package.json # Mount package.json
+      - /app/node_modules               # Volume anonim untuk dependensi terinstall
+    env_file:
+      - ./backend/.env # Muat variabel env
+    depends_on:
+      - database
+    command: npm start
+
+  # 3. Frontend Web (Next.js) - Sudah benar
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mini-ecommerce-web
+    ports:
+      - "3000:3000"
+    volumes:
+      # Membiarkan folder .next tetap berada di image yang sudah di-build
+      - /app/node_modules
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:5000/api
+    depends_on:
+      - backend
+      
+volumes:
+  mongo_data:
